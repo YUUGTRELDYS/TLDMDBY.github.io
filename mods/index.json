@@ -5,9 +5,9 @@
     {
       "id": "OfficiallyM-AttachMe",
       "file": "OfficiallyM-AttachMe.zip",
-      "size": 97812,
-      "sha256": "c48a226d5441c41c4c26139c25dbba0b4e478b546b996a0960b5c4fb62e4bac2",
-      "version": "1.0.0",
+      "size": 97815,
+      "sha256": "ed876d8dd35a8a1c5dd82afff0429a3c72a0089977a03e6bfd4fec02ad478613",
+      "version": "1.0.1",
       "author": "M-",
       "game": "Godot",
       "name": {
