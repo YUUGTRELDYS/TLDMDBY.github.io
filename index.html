@@ -6,6 +6,13 @@
 <title>TLDMDBY — mod loader for The Long Drive (Godot)</title>
 <meta name="description" content="TLDMDBY — mod loader for the Godot version of The Long Drive.">
 <meta name="theme-color" content="#0A0A0A">
+<link rel="canonical" href="https://tldmdby.run.place/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TLDMDBY">
+<meta property="og:title" content="TLDMDBY — mod loader for The Long Drive (Godot)">
+<meta property="og:description" content="TLDMDBY — mod loader for the Godot version of The Long Drive.">
+<meta property="og:url" content="https://tldmdby.run.place/">
+<meta property="og:image" content="https://tldmdby.run.place/assets/app.png">
 <link rel="icon" type="image/png" href="assets/app.png">
 <link rel="icon" type="image/x-icon" href="assets/app.ico">
 <style>
@@ -251,29 +258,17 @@ button { font:inherit; color:inherit; background:none; border:none; cursor:point
         </div>
       </div>
       <div class="shots">
-        <button type="button" class="shot tilt" data-tilt="10" data-full="assets/shot_home_en.png">
+        <button type="button" class="shot tilt" data-tilt="10" data-shot="home" data-full="assets/shot_home_en.png">
           <img src="assets/shot_home_en.png" alt="TLDMDBY home screen" data-i18n-alt="shot_home_alt" loading="lazy">
-          <span class="shot-cap"><span data-i18n="shot_home_label">Home</span><span>EN</span></span>
+          <span class="shot-cap"><span data-i18n="shot_home_label">Home</span><span class="shot-lang">EN</span></span>
         </button>
-        <button type="button" class="shot tilt" data-tilt="10" data-full="assets/shot_settings_en.png">
+        <button type="button" class="shot tilt" data-tilt="10" data-shot="settings" data-full="assets/shot_settings_en.png">
           <img src="assets/shot_settings_en.png" alt="TLDMDBY settings screen" data-i18n-alt="shot_settings_alt" loading="lazy">
-          <span class="shot-cap"><span data-i18n="shot_settings_label">Settings</span><span>EN</span></span>
+          <span class="shot-cap"><span data-i18n="shot_settings_label">Settings</span><span class="shot-lang">EN</span></span>
         </button>
-        <button type="button" class="shot tilt" data-tilt="10" data-full="assets/shot_setup_en.png">
+        <button type="button" class="shot tilt" data-tilt="10" data-shot="setup" data-full="assets/shot_setup_en.png">
           <img src="assets/shot_setup_en.png" alt="TLDMDBY first-run setup" data-i18n-alt="shot_setup_alt" loading="lazy">
-          <span class="shot-cap"><span data-i18n="shot_setup_label">First-run setup</span><span>EN</span></span>
-        </button>
-        <button type="button" class="shot tilt" data-tilt="10" data-full="assets/shot_home_ru.png">
-          <img src="assets/shot_home_ru.png" alt="TLDMDBY home screen" data-i18n-alt="shot_home_alt" loading="lazy">
-          <span class="shot-cap"><span data-i18n="shot_home_label">Home</span><span>RU</span></span>
-        </button>
-        <button type="button" class="shot tilt" data-tilt="10" data-full="assets/shot_settings_ru.png">
-          <img src="assets/shot_settings_ru.png" alt="TLDMDBY settings screen" data-i18n-alt="shot_settings_alt" loading="lazy">
-          <span class="shot-cap"><span data-i18n="shot_settings_label">Settings</span><span>RU</span></span>
-        </button>
-        <button type="button" class="shot tilt" data-tilt="10" data-full="assets/shot_setup_ru.png">
-          <img src="assets/shot_setup_ru.png" alt="TLDMDBY first-run setup" data-i18n-alt="shot_setup_alt" loading="lazy">
-          <span class="shot-cap"><span data-i18n="shot_setup_label">First-run setup</span><span>RU</span></span>
+          <span class="shot-cap"><span data-i18n="shot_setup_label">First-run setup</span><span class="shot-lang">EN</span></span>
         </button>
       </div>
     </section>
@@ -341,12 +336,12 @@ const I18N = {
     hero_mods: "Official mods",
     mods_title: "Official mods",
     mods_sub: "For the Godot version. Installed through the TLDMDBY program.",
-    mod_install_only: "Install only through the TLDMDBY program",
+    mod_install_only: "Install only through the TLDMDBY",
     mods_empty: "No official mods yet.",
     mod_0_name: "Attach Me",
     mod_0_desc: "Attach any carried item to a car or any surface: hold it, aim at the spot and press G, or pick_up at the rear-view mirror while seated.",
     shots_title: "Screenshots",
-    shots_sub: "The launcher, in English and Russian.",
+    shots_sub: "The launcher. Screenshots switch with the site language.",
     shot_home_label: "Home",
     shot_settings_label: "Settings",
     shot_setup_label: "First-run setup",
@@ -379,12 +374,12 @@ const I18N = {
     hero_mods: "Официальные моды",
     mods_title: "Официальные моды",
     mods_sub: "Для Godot-версии. Ставятся через программу TLDMDBY.",
-    mod_install_only: "Устанавливается только через программу TLDMDBY",
+    mod_install_only: "Устанавливается только через TLDMDBY",
     mods_empty: "Официальных модов пока нет.",
     mod_0_name: "Attach Me",
     mod_0_desc: "Прикрепляет любой предмет в руках к машине или любой поверхности: держите его, наведитесь на место и нажмите G, либо pick_up по салонному зеркалу сидя в машине.",
     shots_title: "Скриншоты",
-    shots_sub: "Лаунчер на русском и английском.",
+    shots_sub: "Лаунчер. Скриншоты меняются вместе с языком сайта.",
     shot_home_label: "Главная",
     shot_settings_label: "Настройки",
     shot_setup_label: "Первая настройка",
@@ -438,6 +433,14 @@ function applyLang(next, persist) {
   document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = T(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-html]').forEach(function (el) { el.innerHTML = T(el.dataset.i18nHtml); });
   document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { el.alt = T(el.dataset.i18nAlt); });
+  document.querySelectorAll('.shot[data-shot]').forEach(function (el) {
+    const src = 'assets/shot_' + el.dataset.shot + '_' + uiLang + '.png';
+    const img = el.querySelector('img');
+    if (img && img.getAttribute('src') !== src) img.src = src;
+    el.dataset.full = src;
+    const lc = el.querySelector('.shot-lang');
+    if (lc) lc.textContent = uiLang.toUpperCase();
+  });
   document.querySelectorAll('[data-lang]').forEach(function (b) { b.classList.toggle('active', b.dataset.lang === uiLang); });
 }
 
