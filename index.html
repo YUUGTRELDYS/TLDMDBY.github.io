@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLDMDBY — mod loader for The Long Drive (Godot)</title>
+<meta name="description" content="TLDMDBY — mod loader for the Godot version of The Long Drive.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" type="image/png" href="assets/app.png">
+<link rel="icon" type="image/x-icon" href="assets/app.ico">
+<style>
+@font-face { font-family:'Onest'; src:url('assets/Onest-Variable.ttf') format('truetype'); font-weight:100 900; font-display:swap; }
+@font-face { font-family:'JetBrains Mono'; src:url('assets/JetBrainsMono-Regular.ttf') format('truetype'); font-weight:400; font-display:swap; }
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+[hidden] { display:none !important; }
+:root {
+  --bg:#0A0A0A; --bg2:#0D0D0D; --bg3:#111111;
+  --border:#1A1A1A; --border-hi:#2E2A26;
+  --accent:#FF8A1F; --accent-hi:#FFB866; --accent-lo:#FF7A10;
+  --accent-glow:rgba(255,138,31,0.55); --accent-glow2:rgba(255,138,31,0.30);
+  --accent-dim:rgba(255,138,31,0.15);
+  --green:#20CF7E; --red:#FF6363;
+  --text:#FFFFFF; --text2:#D8D8D8; --text3:#5A5A5A; --text4:#8A8A8A;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+html { background:var(--bg); scroll-behavior:smooth; }
+body { min-height:100vh; background:var(--bg); color:var(--text); font-family:'Onest','Segoe UI',Arial,sans-serif; font-weight:400; line-height:1.5; overflow-x:hidden; position:relative; -webkit-font-smoothing:antialiased; }
+body::before { content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(60vw 48vw at 80% -10%, rgba(255,138,31,0.17), transparent 62%),
+    radial-gradient(48vw 42vw at 4% 106%, rgba(255,138,31,0.11), transparent 64%); }
+body::after { content:''; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.5;
+  background-image:linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+  background-size:58px 58px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 62% at 50% 34%, #000 0%, transparent 78%);
+  mask-image:radial-gradient(ellipse 80% 62% at 50% 34%, #000 0%, transparent 78%); }
+a { color:inherit; text-decoration:none; }
+img { max-width:100%; display:block; }
+button { font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
+::selection { background:var(--accent); color:#140b03; }
+::-webkit-scrollbar { width:10px; height:10px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:#1d1a17; border-radius:6px; border:2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background:#3a2c1f; }
+
+.shell { position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; }
+
+/* ---------- top bar ---------- */
+.top { position:sticky; top:0; z-index:40; height:64px; background:rgba(10,10,10,0.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+.top-in { width:min(1180px,92vw); height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.brand { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.brand img { width:34px; height:34px; border-radius:9px; box-shadow:0 0 18px rgba(255,138,31,0.42); }
+.brand-name { font-weight:700; font-size:15px; letter-spacing:-0.01em; color:var(--text); }
+.brand-ver { font-family:var(--mono); font-size:10.5px; color:var(--text4); background:var(--bg3); border:1px solid var(--border); border-radius:5px; padding:2px 6px; }
+.nav { display:flex; align-items:center; gap:3px; background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:4px; }
+.nav a { display:block; padding:7px 15px; border-radius:9px; font-size:13px; font-weight:500; color:var(--text4); white-space:nowrap; transition:color .16s ease, background .16s ease, box-shadow .16s ease; }
+.nav a:hover { color:var(--text); }
+.nav a.active { color:var(--accent-hi); background:linear-gradient(180deg, rgba(255,138,31,0.18), rgba(255,138,31,0.05)); box-shadow:inset 0 0 0 1px rgba(255,138,31,0.30), 0 0 16px rgba(255,138,31,0.14); }
+.top-right { display:flex; align-items:center; gap:9px; flex-shrink:0; }
+.lang { display:flex; background:var(--bg2); border:1px solid var(--border); border-radius:9px; padding:3px; gap:2px; }
+.lang button { padding:4px 9px; border-radius:6px; font-size:11px; font-weight:600; letter-spacing:0.04em; color:var(--text3); transition:color .15s ease, background .15s ease, box-shadow .15s ease; }
+.lang button:hover { color:var(--text2); }
+.lang button.active { color:#1a0e03; background:linear-gradient(180deg, var(--accent-hi), var(--accent)); box-shadow:0 0 14px rgba(255,138,31,0.45); }
+.gh { display:grid; place-items:center; width:34px; height:34px; border-radius:9px; background:var(--bg2); border:1px solid var(--border); color:var(--text4); transition:color .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.gh:hover { color:var(--accent-hi); border-color:var(--border-hi); box-shadow:0 0 16px rgba(255,138,31,0.16); }
+.gh svg { width:17px; height:17px; fill:currentColor; display:block; }
+
+/* ---------- stage / pages ---------- */
+.stage { flex:1; width:min(1180px,92vw); margin:0 auto; padding:26px 0 22px; display:flex; flex-direction:column; }
+.page { display:none; flex:1; flex-direction:column; min-width:0; }
+.page.active { display:flex; animation:pageIn .32s cubic-bezier(.2,.7,.2,1); }
+@keyframes pageIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
+.page-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:20px; flex-shrink:0; }
+.page-title { font-size:26px; font-weight:600; letter-spacing:-0.02em; line-height:1.1; }
+.page-sub { font-size:13px; color:var(--text4); margin-top:6px; }
+
+/* ---------- buttons ---------- */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:40px; padding:0 20px; border-radius:10px; font-size:13px; font-weight:600; white-space:nowrap; cursor:pointer; transition:transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease; }
+.btn-accent { background:linear-gradient(180deg, #FFA53F 0%, #FF8A1F 45%, #F0770A 100%); color:#fff; text-shadow:0 1px 2px rgba(90,30,0,0.45); box-shadow:0 0 0 1px rgba(255,190,120,0.42), 0 0 20px rgba(255,138,31,0.50), 0 6px 20px rgba(255,110,0,0.28); }
+.btn-accent:hover { transform:translateY(-1px); box-shadow:0 0 0 1px rgba(255,205,150,0.6), 0 0 28px rgba(255,138,31,0.8), 0 10px 26px rgba(255,110,0,0.36); }
+.btn-ghost { background:var(--bg3); color:var(--text2); box-shadow:inset 0 0 0 1px var(--border); }
+.btn-ghost:hover { color:#fff; background:rgba(255,138,31,0.12); box-shadow:inset 0 0 0 1px rgba(255,138,31,0.35); }
+.btn-sm { height:34px; padding:0 14px; font-size:12px; border-radius:8px; }
+
+/* ---------- tilt ---------- */
+.tilt { position:relative; transform-style:preserve-3d; transition:transform .22s cubic-bezier(.2,.7,.2,1), box-shadow .22s ease, border-color .22s ease; will-change:transform; }
+.tilt::after { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .22s ease; background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%), rgba(255,184,102,0.20), transparent 48%); mix-blend-mode:screen; z-index:3; }
+.tilt:hover::after { opacity:1; }
+
+/* ---------- home ---------- */
+.home { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:20px; padding:10px 0 34px; }
+.hero-icon { width:168px; height:168px; border-radius:36px; display:grid; place-items:center; background:linear-gradient(180deg, #15120f 0%, #0b0a09 100%); border:1px solid var(--border-hi); box-shadow:0 30px 70px rgba(0,0,0,0.65), 0 0 60px rgba(255,138,31,0.22), inset 0 0 0 1px rgba(255,138,31,0.10); }
+.hero-icon img { width:112px; height:112px; object-fit:contain; filter:drop-shadow(0 0 18px rgba(255,138,31,0.5)); transform:translateZ(30px); }
+.hero-title { font-weight:700; font-size:clamp(40px, 5.2vw, 66px); line-height:1; letter-spacing:-0.03em; color:var(--text); text-shadow:0 0 38px rgba(255,138,31,0.22); }
+.hero-sub { font-size:16px; font-weight:400; color:var(--text4); max-width:600px; }
+.hero-sub b { color:var(--accent-hi); font-weight:600; }
+.hero-tags { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.tag { display:inline-flex; align-items:center; gap:7px; height:28px; padding:0 11px; border-radius:8px; background:var(--bg2); border:1px solid var(--border); font-size:11.5px; font-weight:500; color:var(--text4); }
+.tag i { width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px rgba(255,138,31,0.8); display:block; }
+.tag.godot i { background:var(--green); box-shadow:0 0 8px rgba(32,207,126,0.8); }
+.hero-cta { display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:4px; }
+.soon { display:inline-flex; align-items:center; gap:9px; height:40px; padding:0 18px; border-radius:10px; background:var(--bg2); border:1px dashed rgba(255,138,31,0.45); color:var(--accent-hi); font-size:13px; font-weight:600; }
+.soon .dot { width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); animation:pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.35; } }
+.home-foot { margin-top:2px; font-family:var(--mono); font-size:11px; color:var(--text3); letter-spacing:0.02em; }
+
+/* ---------- mods ---------- */
+.mods-list { display:flex; flex-direction:column; gap:14px; perspective:1400px; }
+.mod-card { display:flex; gap:22px; align-items:center; padding:22px; border-radius:16px; background:linear-gradient(180deg, #101010 0%, #0c0c0c 100%); border:1px solid var(--border); box-shadow:0 18px 40px rgba(0,0,0,0.35); }
+.mod-card:hover { border-color:rgba(255,138,31,0.35); box-shadow:0 26px 54px rgba(0,0,0,0.5), 0 0 36px rgba(255,138,31,0.10); }
+.mod-thumb-wrap { flex-shrink:0; width:118px; height:118px; border-radius:20px; padding:5px; background:linear-gradient(180deg, #171310, #0d0c0b); border:1px solid var(--border-hi); box-shadow:0 14px 30px rgba(0,0,0,0.55), 0 0 24px rgba(255,138,31,0.12); transform:translateZ(30px); }
+.mod-thumb { width:100%; height:100%; object-fit:cover; border-radius:15px; display:block; }
+.mod-body { flex:1; min-width:0; display:flex; flex-direction:column; gap:7px; }
+.mod-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.mod-head h3 { font-size:20px; font-weight:600; letter-spacing:-0.01em; }
+.mod-ver { font-family:var(--mono); font-size:10.5px; color:var(--accent-hi); background:var(--accent-dim); border-radius:5px; padding:2px 7px; }
+.mod-meta { font-size:11.5px; color:var(--text3); }
+.mod-desc { font-size:13.5px; line-height:1.55; color:var(--text4); max-width:640px; }
+.mod-actions { display:flex; gap:9px; flex-wrap:wrap; margin-top:5px; }
+.mod-only { display:inline-flex; align-items:center; gap:7px; font-size:11.5px; color:var(--text3); }
+.mod-only i { width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px rgba(255,138,31,0.8); display:block; }
+.mods-empty { padding:44px 20px; text-align:center; font-size:13px; color:var(--text4); background:var(--bg2); border:1px solid var(--border); border-radius:14px; }
+
+/* ---------- screenshots ---------- */
+.shots { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; perspective:1500px; }
+.shot { display:flex; flex-direction:column; gap:8px; padding:8px; text-align:left; border-radius:14px; background:#0d0d0d; border:1px solid var(--border); cursor:zoom-in; }
+.shot:hover { border-color:rgba(255,138,31,0.42); box-shadow:0 24px 48px rgba(0,0,0,0.55), 0 0 30px rgba(255,138,31,0.14); }
+.shot img { width:100%; aspect-ratio:1400 / 812; object-fit:cover; border-radius:9px; display:block; box-shadow:0 8px 20px rgba(0,0,0,0.45); transform:translateZ(22px); }
+.shot-cap { display:flex; align-items:center; justify-content:space-between; padding:2px 4px 1px; font-size:11.5px; color:var(--text4); font-weight:500; }
+.shot-cap span:last-child { font-family:var(--mono); font-size:10px; color:var(--text3); }
+
+/* ---------- install ---------- */
+.install-wrap { flex:1; display:flex; flex-direction:column; gap:16px; }
+.soon-card { display:flex; align-items:center; gap:14px; padding:18px 20px; border-radius:16px; background:linear-gradient(180deg, rgba(255,138,31,0.12), rgba(255,138,31,0.03)); border:1px solid rgba(255,138,31,0.32); box-shadow:0 0 40px rgba(255,138,31,0.08); }
+.soon-dot { flex-shrink:0; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--accent-dim); color:var(--accent-hi); box-shadow:inset 0 0 0 1px rgba(255,138,31,0.3); }
+.soon-dot svg { width:21px; height:21px; display:block; }
+.soon-card h2 { font-size:16px; font-weight:600; color:var(--text); }
+.soon-card p { font-size:12.5px; color:var(--text4); margin-top:3px; }
+.steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; perspective:1200px; }
+.step { padding:20px; border-radius:16px; background:linear-gradient(180deg, #101010, #0c0c0c); border:1px solid var(--border); display:flex; flex-direction:column; gap:8px; min-height:158px; box-shadow:0 14px 32px rgba(0,0,0,0.3); }
+.step:hover { border-color:rgba(255,138,31,0.3); }
+.step-num { font-family:var(--mono); font-size:11px; color:var(--accent); letter-spacing:0.08em; }
+.step h3 { font-size:15px; font-weight:600; }
+.step p { font-size:12.5px; line-height:1.5; color:var(--text4); }
+.install-note { font-size:12px; color:var(--text3); line-height:1.6; }
+.install-note b { color:var(--text2); font-weight:500; }
+
+/* ---------- footer ---------- */
+.foot { border-top:1px solid var(--border); padding:14px 0 16px; }
+.foot-in { width:min(1180px,92vw); margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:11px; color:var(--text3); }
+.foot-in a { color:var(--text4); }
+.foot-in a:hover { color:var(--accent-hi); }
+
+/* ---------- lightbox ---------- */
+.lightbox { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:4vh 4vw; background:rgba(5,5,5,0.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); cursor:zoom-out; }
+.lightbox.open { display:flex; animation:fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+.lightbox img { max-width:100%; max-height:100%; border-radius:12px; border:1px solid var(--border-hi); box-shadow:0 40px 100px rgba(0,0,0,0.8), 0 0 60px rgba(255,138,31,0.16); }
+
+@media (max-width:900px) {
+  .top { height:auto; padding:10px 0; }
+  .top-in { flex-wrap:wrap; justify-content:center; row-gap:8px; }
+  .nav { order:3; width:100%; justify-content:center; overflow-x:auto; }
+  .shots { grid-template-columns:repeat(2, 1fr); }
+  .steps { grid-template-columns:1fr; }
+  .step { min-height:0; }
+  .mod-card { flex-direction:column; align-items:flex-start; }
+  .hero-icon { width:132px; height:132px; border-radius:28px; }
+  .hero-icon img { width:86px; height:86px; }
+}
+@media (max-width:560px) {
+  .shots { grid-template-columns:1fr; }
+  .brand-ver { display:none; }
+  .nav a { padding:7px 11px; font-size:12px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="#home" data-nav="home">
+        <img src="assets/app.png" alt="">
+        <span class="brand-name">TLDMDBY</span>
+        <span class="brand-ver">v1.1.2</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#home" data-nav="home" class="active" data-i18n="nav_home">Home</a>
+        <a href="#mods" data-nav="mods" data-i18n="nav_mods">Mods</a>
+        <a href="#screenshots" data-nav="screenshots" data-i18n="nav_screens">Screenshots</a>
+        <a href="#install" data-nav="install" data-i18n="nav_install">Install</a>
+      </nav>
+      <div class="top-right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="active">EN</button>
+          <button type="button" data-lang="ru">RU</button>
+        </div>
+        <a class="gh" href="https://github.com/YUUGTRELDYS/TLDMDBY.github.io" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="page active" id="page-home">
+      <div class="home">
+        <div class="hero-icon tilt" data-tilt="14"><img src="assets/app.png" alt="TLDMDBY"></div>
+        <h1 class="hero-title">TLDMDBY</h1>
+        <p class="hero-sub" data-i18n-html="hero_sub">Mod loader for the <b>Godot version</b> of The Long Drive. That's it.</p>
+        <div class="hero-tags">
+          <span class="tag godot"><i></i><span data-i18n="tag_godot">Godot version only</span></span>
+          <span class="tag"><i></i><span>v1.1.2</span></span>
+          <span class="tag"><i></i><span data-i18n="tag_windows">Windows 10/11</span></span>
+        </div>
+        <div class="hero-cta">
+          <span class="soon"><span class="dot"></span><span data-i18n="coming_soon">The program isn't out yet</span></span>
+          <a class="btn btn-ghost" href="#mods" data-nav="mods" data-i18n="hero_mods">Official mods</a>
+        </div>
+        <div class="home-foot">TLDMDBY v1.1.2 · Godot</div>
+      </div>
+    </section>
+
+    <section class="page" id="page-mods">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title" data-i18n="mods_title">Official mods</h2>
+          <p class="page-sub" data-i18n="mods_sub">For the Godot version. Install through TLDMDBY or drop the .zip into the mods folder.</p>
+        </div>
+      </div>
+      <div class="mods-list">
+        <article class="mod-card tilt" data-tilt="6">
+          <div class="mod-thumb-wrap"><img class="mod-thumb" src="assets/mods/OfficiallyM-AttachMe.png" alt="" loading="lazy"></div>
+          <div class="mod-body">
+            <div class="mod-head"><h3 data-i18n="mod_0_name">Attach Me</h3><span class="mod-ver">v1.0.0</span></div>
+            <div class="mod-meta">M- · Godot</div>
+            <p class="mod-desc" data-i18n="mod_0_desc">Attach any carried item to a car or any surface: hold it, aim at the spot and press G, or pick_up at the rear-view mirror while seated.</p>
+            <div class="mod-actions">
+              <span class="mod-only"><i></i><span data-i18n="mod_install_only">Install only through the TLDMDBY program</span></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-screenshots">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title" data-i18n="shots_title">Screenshots</h2>
+          <p class="page-sub" data-i18n="shots_sub">The launcher, in English and Russian.</p>
+        </div>
+      </div>
+      <div class="shots">
+        <button type="button" class="shot tilt" data-tilt="10" data-full="assets/shot_home_en.png">
+          <img src="assets/shot_home_en.png" alt="TLDMDBY home screen" data-i18n-alt="shot_home_alt" loading="lazy">
+          <span class="shot-cap"><span data-i18n="shot_home_label">Home</span><span>EN</span></span>
+        </button>
+        <button type="button" class="shot tilt" data-tilt="10" data-full="assets/shot_settings_en.png">
+          <img src="assets/shot_settings_en.png" alt="TLDMDBY settings screen" data-i18n-alt="shot_settings_alt" loading="lazy">
+          <span class="shot-cap"><span data-i18n="shot_settings_label">Settings</span><span>EN</span></span>
+        </button>
+        <button type="button" class="shot tilt" data-tilt="10" data-full="assets/shot_setup_en.png">
+          <img src="assets/shot_setup_en.png" alt="TLDMDBY first-run setup" data-i18n-alt="shot_setup_alt" loading="lazy">
+          <span class="shot-cap"><span data-i18n="shot_setup_label">First-run setup</span><span>EN</span></span>
+        </button>
+        <button type="button" class="shot tilt" data-tilt="10" data-full="assets/shot_home_ru.png">
+          <img src="assets/shot_home_ru.png" alt="TLDMDBY home screen" data-i18n-alt="shot_home_alt" loading="lazy">
+          <span class="shot-cap"><span data-i18n="shot_home_label">Home</span><span>RU</span></span>
+        </button>
+        <button type="button" class="shot tilt" data-tilt="10" data-full="assets/shot_settings_ru.png">
+          <img src="assets/shot_settings_ru.png" alt="TLDMDBY settings screen" data-i18n-alt="shot_settings_alt" loading="lazy">
+          <span class="shot-cap"><span data-i18n="shot_settings_label">Settings</span><span>RU</span></span>
+        </button>
+        <button type="button" class="shot tilt" data-tilt="10" data-full="assets/shot_setup_ru.png">
+          <img src="assets/shot_setup_ru.png" alt="TLDMDBY first-run setup" data-i18n-alt="shot_setup_alt" loading="lazy">
+          <span class="shot-cap"><span data-i18n="shot_setup_label">First-run setup</span><span>RU</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="page" id="page-install">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title" data-i18n="install_title">Install</h2>
+          <p class="page-sub" data-i18n="install_sub">Short version: you can't yet.</p>
+        </div>
+      </div>
+      <div class="install-wrap">
+        <div class="soon-card">
+          <span class="soon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></span>
+          <div>
+            <h2 data-i18n="soon_title">The program isn't out yet</h2>
+            <p data-i18n="soon_desc">Nothing to download yet. Official mods for the Godot version are already on the Mods tab.</p>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step tilt" data-tilt="8">
+            <span class="step-num">01</span>
+            <h3 data-i18n="step1_title">Wait for release</h3>
+            <p data-i18n="step1_desc">TLDMDBY hasn't been released yet. The download will show up here.</p>
+          </div>
+          <div class="step tilt" data-tilt="8">
+            <span class="step-num">02</span>
+            <h3 data-i18n="step2_title">Install mods</h3>
+            <p data-i18n="step2_desc">One click in the launcher, or drop a .zip into the mods folder.</p>
+          </div>
+          <div class="step tilt" data-tilt="8">
+            <span class="step-num">03</span>
+            <h3 data-i18n="step3_title">Press F1 in game</h3>
+            <p data-i18n="step3_desc">The spawn panel is built into the loader, not a mod.</p>
+          </div>
+        </div>
+        <p class="install-note" data-i18n-html="install_note"><b>Godot version only.</b> The launcher is made for the Godot build of The Long Drive.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <span>TLDMDBY v1.1.2</span>
+      <span data-i18n="foot_note">Not affiliated with The Long Drive developers.</span>
+      <a href="https://github.com/YUUGTRELDYS/TLDMDBY.github.io" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+
+<script>
+const I18N = {
+  en: {
+    page_title: "TLDMDBY — mod loader for The Long Drive (Godot)",
+    nav_home: "Home",
+    nav_mods: "Mods",
+    nav_screens: "Screenshots",
+    nav_install: "Install",
+    hero_sub: "Mod loader for the <b>Godot version</b> of The Long Drive. That's it.",
+    tag_godot: "Godot version only",
+    tag_windows: "Windows 10/11",
+    coming_soon: "The program isn't out yet",
+    hero_mods: "Official mods",
+    mods_title: "Official mods",
+    mods_sub: "For the Godot version. Installed through the TLDMDBY program.",
+    mod_install_only: "Install only through the TLDMDBY program",
+    mods_empty: "No official mods yet.",
+    mod_0_name: "Attach Me",
+    mod_0_desc: "Attach any carried item to a car or any surface: hold it, aim at the spot and press G, or pick_up at the rear-view mirror while seated.",
+    shots_title: "Screenshots",
+    shots_sub: "The launcher, in English and Russian.",
+    shot_home_label: "Home",
+    shot_settings_label: "Settings",
+    shot_setup_label: "First-run setup",
+    shot_home_alt: "TLDMDBY home screen",
+    shot_settings_alt: "TLDMDBY settings screen",
+    shot_setup_alt: "TLDMDBY first-run setup",
+    install_title: "Install",
+    install_sub: "Short version: you can't yet.",
+    soon_title: "The program isn't out yet",
+    soon_desc: "Nothing to download yet. Official mods for the Godot version are already on the Mods tab.",
+    step1_title: "Wait for release",
+    step1_desc: "TLDMDBY hasn't been released yet. The download will show up here.",
+    step2_title: "Install mods",
+    step2_desc: "One click in the launcher, or drop a .zip into the mods folder.",
+    step3_title: "Press F1 in game",
+    step3_desc: "The spawn panel is built into the loader, not a mod.",
+    install_note: "<b>Godot version only.</b> The launcher is made for the Godot build of The Long Drive.",
+    foot_note: "Not affiliated with The Long Drive developers."
+  },
+  ru: {
+    page_title: "TLDMDBY — мод лоадер для The Long Drive (Godot)",
+    nav_home: "Главная",
+    nav_mods: "Моды",
+    nav_screens: "Скриншоты",
+    nav_install: "Установка",
+    hero_sub: "Мод лоадер для <b>Godot-версии</b> The Long Drive. И всё.",
+    tag_godot: "Только Godot-версия",
+    tag_windows: "Windows 10/11",
+    coming_soon: "Программа ещё не вышла",
+    hero_mods: "Официальные моды",
+    mods_title: "Официальные моды",
+    mods_sub: "Для Godot-версии. Ставятся через программу TLDMDBY.",
+    mod_install_only: "Устанавливается только через программу TLDMDBY",
+    mods_empty: "Официальных модов пока нет.",
+    mod_0_name: "Attach Me",
+    mod_0_desc: "Прикрепляет любой предмет в руках к машине или любой поверхности: держите его, наведитесь на место и нажмите G, либо pick_up по салонному зеркалу сидя в машине.",
+    shots_title: "Скриншоты",
+    shots_sub: "Лаунчер на русском и английском.",
+    shot_home_label: "Главная",
+    shot_settings_label: "Настройки",
+    shot_setup_label: "Первая настройка",
+    shot_home_alt: "Главный экран TLDMDBY",
+    shot_settings_alt: "Экран настроек TLDMDBY",
+    shot_setup_alt: "Первая настройка TLDMDBY",
+    install_title: "Установка",
+    install_sub: "Коротко: пока никак.",
+    soon_title: "Программа ещё не вышла",
+    soon_desc: "Скачивать пока нечего. Официальные моды для Godot-версии уже на вкладке «Моды».",
+    step1_title: "Дождаться релиза",
+    step1_desc: "TLDMDBY ещё не вышел. Ссылка на скачивание появится здесь.",
+    step2_title: "Поставить моды",
+    step2_desc: "В один клик в лаунчере или .zip вручную в папку модов.",
+    step3_title: "F1 в игре",
+    step3_desc: "Панель спавна встроена в загрузчик, это не мод.",
+    install_note: "<b>Только Godot-версия.</b> Лаунчер сделан для Godot-сборки The Long Drive.",
+    foot_note: "Не связан с разработчиками The Long Drive."
+  }
+};
+
+const LANG_KEY = 'tldmdb_site_lang';
+let uiLang = 'en';
+
+function detectLang() {
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q === 'ru' || q === 'en') return q;
+  } catch (e) {}
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'ru' || saved === 'en') return saved;
+  } catch (e) {}
+  return 'en';
+}
+
+function T(key) {
+  const dict = I18N[uiLang] || I18N.en;
+  if (dict[key] !== undefined) return dict[key];
+  if (I18N.en[key] !== undefined) return I18N.en[key];
+  return key;
+}
+
+function applyLang(next, persist) {
+  uiLang = next === 'ru' ? 'ru' : 'en';
+  if (persist) {
+    try { localStorage.setItem(LANG_KEY, uiLang); } catch (e) {}
+  }
+  document.documentElement.lang = uiLang;
+  document.title = T('page_title');
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = T(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(function (el) { el.innerHTML = T(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { el.alt = T(el.dataset.i18nAlt); });
+  document.querySelectorAll('[data-lang]').forEach(function (b) { b.classList.toggle('active', b.dataset.lang === uiLang); });
+}
+
+document.querySelectorAll('[data-lang]').forEach(function (b) {
+  b.addEventListener('click', function () { applyLang(b.dataset.lang, true); });
+});
+
+const PAGES = ['home', 'mods', 'screenshots', 'install'];
+let currentPage = '';
+
+function showPage(name) {
+  if (PAGES.indexOf(name) < 0) name = 'home';
+  currentPage = name;
+  document.querySelectorAll('.page').forEach(function (p) { p.classList.toggle('active', p.id === 'page-' + name); });
+  document.querySelectorAll('.nav a[data-nav]').forEach(function (a) {
+    const on = a.dataset.nav === name;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', function () {
+  showPage((location.hash || '#home').slice(1));
+});
+
+document.querySelectorAll('.tilt').forEach(function (el) {
+  const max = Number(el.dataset.tilt || 8);
+  let raf = 0;
+  let px = 0;
+  let py = 0;
+  function apply() {
+    raf = 0;
+    if (!px && !py) return;
+    el.style.transform = 'perspective(1000px) rotateY(' + (px * max).toFixed(2) + 'deg) rotateX(' + (-py * max).toFixed(2) + 'deg) translateZ(6px)';
+  }
+  el.addEventListener('pointermove', function (e) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    px = (e.clientX - r.left) / r.width - 0.5;
+    py = (e.clientY - r.top) / r.height - 0.5;
+    el.style.setProperty('--gx', (px * 100 + 50).toFixed(1) + '%');
+    el.style.setProperty('--gy', (py * 100 + 50).toFixed(1) + '%');
+    if (!raf) raf = requestAnimationFrame(apply);
+  });
+  el.addEventListener('pointerleave', function () {
+    px = 0;
+    py = 0;
+    raf = 0;
+    el.style.transform = '';
+  });
+});
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+if (lightbox && lightboxImg) {
+  document.querySelectorAll('.shot').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const full = btn.dataset.full || '';
+      if (!full) return;
+      const im = btn.querySelector('img');
+      lightboxImg.src = full;
+      lightboxImg.alt = im ? im.alt : '';
+      lightbox.classList.add('open');
+    });
+  });
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightboxImg.src = '';
+  }
+  lightbox.addEventListener('click', closeLightbox);
+  window.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+}
+
+applyLang(detectLang(), false);
+showPage((location.hash || '#home').slice(1));
+</script>
+</body>
+</html>
