@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "updated": "2026-12-28",
+  "mods": [
+    {
+      "id": "OfficiallyM-AttachMe",
+      "file": "OfficiallyM-AttachMe.zip",
+      "size": 97812,
+      "sha256": "c48a226d5441c41c4c26139c25dbba0b4e478b546b996a0960b5c4fb62e4bac2",
+      "version": "1.0.0",
+      "author": "M-",
+      "game": "Godot",
+      "name": {
+        "en": "Attach Me",
+        "ru": "Attach Me"
+      },
+      "description": {
+        "en": "Attach any carried item to a car or any surface: hold it, aim at the spot and press G, or pick_up at the rear-view mirror while seated.",
+        "ru": "Прикрепляет любой предмет в руках к машине или любой поверхности: держите его, наведитесь на место и нажмите G, либо pick_up по салонному зеркалу сидя в машине."
+      },
+      "thumbnail": "icons/OfficiallyM-AttachMe.png",
+      "namespace": "OfficiallyM"
+    }
+  ]
+}
