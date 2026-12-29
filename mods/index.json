@@ -5,11 +5,11 @@
     {
       "id": "OfficiallyM-AttachMe",
       "file": "OfficiallyM-AttachMe.zip",
-      "size": 99460,
-      "sha256": "6cc2c6be6135359781d055398a72a01f70d09edd082af81b92983d5ae85d1bf6",
-      "version": "1.0.4",
-      "author": "M-",
-      "game": "Godot",
+      "size": 99459,
+      "sha256": "3fdd47da51aed7cd657047a8f7478d72b347ea094d40613900ffea5d4d8cc9fd",
+      "version": "1.0.5",
+      "author": "TLDMDBY",
+      "game": "",
       "name": {
         "en": "Attach Me",
         "ru": "Attach Me"
