@@ -5,9 +5,9 @@
     {
       "id": "OfficiallyM-AttachMe",
       "file": "OfficiallyM-AttachMe.zip",
-      "size": 98607,
-      "sha256": "f418f8a0dde097237829b8d304740afd0293c18a2da2cff3c699627c923799df",
-      "version": "1.0.2",
+      "size": 99381,
+      "sha256": "291548b7ee8f99371784c9f31054ae9f671c7156674b073cc5df67e7ed64ae5e",
+      "version": "1.0.3",
       "author": "M-",
       "game": "Godot",
       "name": {
@@ -15,8 +15,8 @@
         "ru": "Attach Me"
       },
       "description": {
-        "en": "Attach any carried item to a car or any surface: hold it, aim at the spot and press G, or pick_up at the rear-view mirror while seated.",
-        "ru": "Прикрепляет любой предмет в руках к машине или любой поверхности: держите его, наведитесь на место и нажмите G, либо pick_up по салонному зеркалу сидя в машине."
+        "en": "Attach any carried item to a car or any surface: hold it, aim at the spot and press G, or pick_up at the rear-view mirror while seated. Pick an attached item back up to detach it, then attach it again.",
+        "ru": "Прикрепляет любой предмет в руках к машине или любой поверхности: держите его, наведитесь на место и нажмите G, либо pick_up по салонному зеркалу сидя в машине. Поднимите прикреплённый предмет, чтобы открепить его, и прикрепите снова."
       },
       "thumbnail": "icons/OfficiallyM-AttachMe.png",
       "namespace": "OfficiallyM"
