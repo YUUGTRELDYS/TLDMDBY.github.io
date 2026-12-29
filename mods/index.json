@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "mods": [
     {
       "id": "OfficiallyM-AttachMe",
@@ -19,6 +19,25 @@
         "ru": "Прикрепляет любой предмет в руках к машине или любой поверхности: держите его, наведитесь на место и нажмите G, либо pick_up по салонному зеркалу сидя в машине. Поднимите прикреплённый предмет, чтобы открепить его, и прикрепите снова."
       },
       "thumbnail": "icons/OfficiallyM-AttachMe.png",
+      "namespace": "OfficiallyM"
+    },
+    {
+      "id": "OfficiallyM-NoSleepCooldown",
+      "file": "OfficiallyM-NoSleepCooldown.zip",
+      "size": 16399,
+      "sha256": "942a04b121efbd772551cbadc3b8eac92729b9a676f4741f1a362157dda52c5c",
+      "version": "1.0.0",
+      "author": "TLDMDBY",
+      "game": "",
+      "name": {
+        "en": "No Sleep Cooldown",
+        "ru": "Сон без ожидания"
+      },
+      "description": {
+        "en": "Removes the sleep cooldown: you can go to sleep at any time while seated, without waiting to get tired. The Sleep prompt is always available and holding the sleep key starts sleeping right away.",
+        "ru": "Убирает перезарядку сна: уснуть можно в любой момент сидя в машине, без ожидания усталости. Подсказка сна доступна сразу, а удержание клавиши сна запускает сон без задержки."
+      },
+      "thumbnail": "icons/OfficiallyM-NoSleepCooldown.png",
       "namespace": "OfficiallyM"
     }
   ]
