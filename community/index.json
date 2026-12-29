@@ -4,6 +4,24 @@
   "source": "community",
   "mods": [
     {
+      "id": "TestLab-FakeVirus",
+      "file": "files/sbf93c3cfe2d7f3a3.zip",
+      "size": 44706,
+      "sha256": "e539bcbaa936b6d3ee285b7181af20912e20b1e2668c108e34774da0428453e8",
+      "version": "1.0.0",
+      "author": "TestLab",
+      "game": "",
+      "name": "FakeVirus",
+      "description": "Fake virus self-test payload for scanner coverage check.",
+      "category": "other",
+      "namespace": "TestLab",
+      "updated": "2026-12-29",
+      "community": true,
+      "ownerHash": "600fa7f2f064f027b4f3a90e5ae24a85d857c01d5d48ea4561c3d9b9ea13b5fa",
+      "fileUrl": "https://tldmdby.run.place/community/files/sbf93c3cfe2d7f3a3.zip",
+      "thumbnail": "https://tldmdby.run.place/community/icons/sbf93c3cfe2d7f3a3.png?v=e539bcba"
+    },
+    {
       "id": "OfficiallyM-AttachMe",
       "file": "files/sf2df221b91dd38f5.zip",
       "size": 100138,
