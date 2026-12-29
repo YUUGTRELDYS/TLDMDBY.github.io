@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TLDMDBY — mod loader for The Long Drive (Godot)</title>
-<meta name="description" content="TLDMDBY — mod loader for the Godot version of The Long Drive.">
+<title>TLDMDBY Mod Loader For The Long Drive</title>
+<meta name="description" content="TLDMDBY is a mod loader for the Godot version of The Long Drive.">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="canonical" href="https://tldmdby.run.place/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TLDMDBY">
-<meta property="og:title" content="TLDMDBY — mod loader for The Long Drive (Godot)">
-<meta property="og:description" content="TLDMDBY — mod loader for the Godot version of The Long Drive.">
+<meta property="og:title" content="TLDMDBY Mod Loader For The Long Drive">
+<meta property="og:description" content="TLDMDBY is a mod loader for the Godot version of The Long Drive.">
 <meta property="og:url" content="https://tldmdby.run.place/">
 <meta property="og:image" content="https://tldmdby.run.place/assets/app.png">
 <link rel="icon" type="image/png" href="assets/app.png">
@@ -42,7 +42,9 @@ body::after { content:''; position:fixed; inset:0; z-index:0; pointer-events:non
   -webkit-mask-image:radial-gradient(ellipse 80% 62% at 50% 34%, #000 0%, transparent 78%);
   mask-image:radial-gradient(ellipse 80% 62% at 50% 34%, #000 0%, transparent 78%); }
 a { color:inherit; text-decoration:none; }
-img { max-width:100%; display:block; }
+img { max-width:100%; display:block; -webkit-user-drag:none; user-drag:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; pointer-events:none; }
+img::selection { background:transparent; }
+img::-moz-selection { background:transparent; }
 button { font:inherit; color:inherit; background:none; border:none; cursor:pointer; }
 ::selection { background:var(--accent); color:#140b03; }
 ::-webkit-scrollbar { width:10px; height:10px; }
@@ -68,9 +70,6 @@ button { font:inherit; color:inherit; background:none; border:none; cursor:point
 .lang button { padding:4px 9px; border-radius:6px; font-size:11px; font-weight:600; letter-spacing:0.04em; color:var(--text3); transition:color .15s ease, background .15s ease, box-shadow .15s ease; }
 .lang button:hover { color:var(--text2); }
 .lang button.active { color:#1a0e03; background:linear-gradient(180deg, var(--accent-hi), var(--accent)); box-shadow:0 0 14px rgba(255,138,31,0.45); }
-.gh { display:grid; place-items:center; width:34px; height:34px; border-radius:9px; background:var(--bg2); border:1px solid var(--border); color:var(--text4); transition:color .15s ease, border-color .15s ease, box-shadow .15s ease; }
-.gh:hover { color:var(--accent-hi); border-color:var(--border-hi); box-shadow:0 0 16px rgba(255,138,31,0.16); }
-.gh svg { width:17px; height:17px; fill:currentColor; display:block; }
 
 /* ---------- stage / pages ---------- */
 .stage { flex:1; width:min(1180px,92vw); margin:0 auto; padding:26px 0 22px; display:flex; flex-direction:column; }
@@ -155,8 +154,6 @@ button { font:inherit; color:inherit; background:none; border:none; cursor:point
 /* ---------- footer ---------- */
 .foot { border-top:1px solid var(--border); padding:14px 0 16px; }
 .foot-in { width:min(1180px,92vw); margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:11px; color:var(--text3); }
-.foot-in a { color:var(--text4); }
-.foot-in a:hover { color:var(--accent-hi); }
 
 /* ---------- lightbox ---------- */
 .lightbox { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:4vh 4vw; background:rgba(5,5,5,0.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); cursor:zoom-out; }
@@ -202,9 +199,6 @@ button { font:inherit; color:inherit; background:none; border:none; cursor:point
           <button type="button" data-lang="en" class="active">EN</button>
           <button type="button" data-lang="ru">RU</button>
         </div>
-        <a class="gh" href="https://github.com/YUUGTRELDYS/TLDMDBY.github.io" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-        </a>
       </div>
     </div>
   </header>
@@ -214,7 +208,7 @@ button { font:inherit; color:inherit; background:none; border:none; cursor:point
       <div class="home">
         <div class="hero-icon tilt" data-tilt="14"><img src="assets/app.png" alt="TLDMDBY"></div>
         <h1 class="hero-title">TLDMDBY</h1>
-        <p class="hero-sub" data-i18n-html="hero_sub">Mod loader for the <b>Godot version</b> of The Long Drive. That's it.</p>
+        <p class="hero-sub" data-i18n-html="hero_sub">Mod loader for the <b>Godot version</b> of The Long Drive.</p>
         <div class="hero-tags">
           <span class="tag godot"><i></i><span data-i18n="tag_godot">Godot version only</span></span>
           <span class="tag"><i></i><span>v1.1.2</span></span>
@@ -314,7 +308,6 @@ button { font:inherit; color:inherit; background:none; border:none; cursor:point
     <div class="foot-in">
       <span>TLDMDBY v1.1.2</span>
       <span data-i18n="foot_note">Not affiliated with The Long Drive developers.</span>
-      <a href="https://github.com/YUUGTRELDYS/TLDMDBY.github.io" target="_blank" rel="noopener">GitHub</a>
     </div>
   </footer>
 </div>
@@ -324,12 +317,12 @@ button { font:inherit; color:inherit; background:none; border:none; cursor:point
 <script>
 const I18N = {
   en: {
-    page_title: "TLDMDBY — mod loader for The Long Drive (Godot)",
+    page_title: "TLDMDBY Mod Loader For The Long Drive",
     nav_home: "Home",
     nav_mods: "Mods",
     nav_screens: "Screenshots",
     nav_install: "Install",
-    hero_sub: "Mod loader for the <b>Godot version</b> of The Long Drive. That's it.",
+    hero_sub: "Mod loader for the <b>Godot version</b> of The Long Drive.",
     tag_godot: "Godot version only",
     tag_windows: "Windows 10/11",
     coming_soon: "The program isn't out yet",
@@ -362,12 +355,12 @@ const I18N = {
     foot_note: "Not affiliated with The Long Drive developers."
   },
   ru: {
-    page_title: "TLDMDBY — мод лоадер для The Long Drive (Godot)",
+    page_title: "TLDMDBY Mod Loader For The Long Drive",
     nav_home: "Главная",
     nav_mods: "Моды",
     nav_screens: "Скриншоты",
     nav_install: "Установка",
-    hero_sub: "Мод лоадер для <b>Godot-версии</b> The Long Drive. И всё.",
+    hero_sub: "Мод лоадер для <b>Godot-версии</b> The Long Drive.",
     tag_godot: "Только Godot-версия",
     tag_windows: "Windows 10/11",
     coming_soon: "Программа ещё не вышла",
@@ -514,6 +507,29 @@ if (lightbox && lightboxImg) {
   lightbox.addEventListener('click', closeLightbox);
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
 }
+
+// Images are not draggable, selectable, or copyable.
+document.querySelectorAll('img').forEach(function (img) {
+  img.draggable = false;
+  img.setAttribute('draggable', 'false');
+});
+document.addEventListener('dragstart', function (e) {
+  if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+}, true);
+document.addEventListener('selectstart', function (e) {
+  if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+}, true);
+document.addEventListener('contextmenu', function (e) {
+  if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+}, true);
+document.addEventListener('copy', function (e) {
+  const sel = window.getSelection && window.getSelection();
+  if (sel && !sel.isCollapsed && sel.rangeCount) {
+    const frag = sel.getRangeAt(0).cloneContents();
+    if (frag.querySelector && frag.querySelector('img')) { e.preventDefault(); return; }
+  }
+  if (document.activeElement && document.activeElement.tagName === 'IMG') e.preventDefault();
+}, true);
 
 applyLang(detectLang(), false);
 showPage((location.hash || '#home').slice(1));
