@@ -20,24 +20,6 @@
       "ownerHash": "600fa7f2f064f027b4f3a90e5ae24a85d857c01d5d48ea4561c3d9b9ea13b5fa",
       "fileUrl": "https://tldmdby.run.place/community/files/sbf93c3cfe2d7f3a3.zip",
       "thumbnail": "https://tldmdby.run.place/community/icons/sbf93c3cfe2d7f3a3.png?v=e539bcba"
-    },
-    {
-      "id": "OfficiallyM-AttachMe",
-      "file": "files/sf2df221b91dd38f5.zip",
-      "size": 100138,
-      "sha256": "064ad93255ef5add87b9d582cdb5a03a539f1669c46e8cf7e10fad8618476d21",
-      "version": "1.0.6",
-      "author": "TLDMDBY",
-      "game": "",
-      "name": "AttachMe",
-      "description": "Lets you attach any carried item to a car or any surface: hold it, press G while aiming at the spot, or pick_up at the rear-view mirror while seated. Pick an attached item back up to detach it, then attach it again.",
-      "category": "other",
-      "namespace": "OfficiallyM",
-      "updated": "2026-12-29",
-      "community": true,
-      "ownerHash": "600fa7f2f064f027b4f3a90e5ae24a85d857c01d5d48ea4561c3d9b9ea13b5fa",
-      "fileUrl": "https://tldmdby.run.place/community/files/sf2df221b91dd38f5.zip",
-      "thumbnail": "https://tldmdby.run.place/community/icons/sf2df221b91dd38f5.png?v=064ad932"
     }
   ]
 }
