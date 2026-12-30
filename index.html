@@ -215,7 +215,7 @@ button { font:inherit; color:inherit; background:none; border:none; cursor:point
           <span class="tag"><i></i><span data-i18n="tag_windows">Windows 10/11</span></span>
         </div>
         <div class="hero-cta">
-          <a class="btn btn-accent" href="https://github.com/YUUGTRELDYS/TLDMDBY.github.io/releases/latest/download/TLDMDBY-Setup.exe" data-i18n="download_btn">Download installer</a>
+          <span class="soon"><span class="dot"></span><span data-i18n="coming_soon">The program isn't out yet</span></span>
           <a class="btn btn-ghost" href="#mods" data-nav="mods" data-i18n="hero_mods">Official mods</a>
         </div>
         <div class="home-foot">TLDMDBY v1.1.3 · Godot</div>
@@ -282,23 +282,22 @@ button { font:inherit; color:inherit; background:none; border:none; cursor:point
       <div class="page-head">
         <div>
           <h2 class="page-title" data-i18n="install_title">Install</h2>
-          <p class="page-sub" data-i18n="install_sub">Download the installer, run it, and TLDMDBY installs the encrypted release.</p>
+          <p class="page-sub" data-i18n="install_sub">Short version: you can't yet.</p>
         </div>
       </div>
       <div class="install-wrap">
         <div class="soon-card">
-          <span class="soon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg></span>
-          <div style="flex:1;">
-            <h2 data-i18n="soon_title">Download TLDMDBY v1.1.3</h2>
-            <p data-i18n="soon_desc">TLDMDBY-Setup.exe for Windows 10/11 downloads the encrypted build and installs it automatically.</p>
+          <span class="soon-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></span>
+          <div>
+            <h2 data-i18n="soon_title">The program isn't out yet</h2>
+            <p data-i18n="soon_desc">Nothing to download yet. Official mods for the Godot version are already on the Mods tab.</p>
           </div>
-          <a class="btn btn-accent" href="https://github.com/YUUGTRELDYS/TLDMDBY.github.io/releases/latest/download/TLDMDBY-Setup.exe" data-i18n="download_btn">Download installer</a>
         </div>
         <div class="steps">
           <div class="step tilt" data-tilt="8">
             <span class="step-num">01</span>
-            <h3 data-i18n="step1_title">Run the installer</h3>
-            <p data-i18n="step1_desc">TLDMDBY-Setup.exe verifies the signed update feed, downloads the encrypted release, decrypts and installs it.</p>
+            <h3 data-i18n="step1_title">Wait for release</h3>
+            <p data-i18n="step1_desc">TLDMDBY hasn't been released yet. The download will show up here.</p>
           </div>
           <div class="step tilt" data-tilt="8">
             <span class="step-num">02</span>
@@ -338,7 +337,6 @@ const I18N = {
     tag_godot: "Godot version only",
     tag_windows: "Windows 10/11",
     coming_soon: "The program isn't out yet",
-    download_btn: "Download installer",
     hero_mods: "Official mods",
     mods_title: "Official mods",
     mods_sub: "For the Godot version. Installed through the TLDMDBY program.",
@@ -357,11 +355,11 @@ const I18N = {
     shot_settings_alt: "TLDMDBY settings screen",
     shot_setup_alt: "TLDMDBY first-run setup",
     install_title: "Install",
-    install_sub: "Download the installer, run it, and TLDMDBY installs the encrypted release.",
-    soon_title: "Download TLDMDBY v1.1.3",
-    soon_desc: "TLDMDBY-Setup.exe for Windows 10/11 downloads the encrypted build and installs it automatically.",
-    step1_title: "Run the installer",
-    step1_desc: "TLDMDBY-Setup.exe verifies the signed update feed, downloads the encrypted release, decrypts and installs it.",
+    install_sub: "Short version: you can't yet.",
+    soon_title: "The program isn't out yet",
+    soon_desc: "Nothing to download yet. Official mods for the Godot version are already on the Mods tab.",
+    step1_title: "Wait for release",
+    step1_desc: "TLDMDBY hasn't been released yet. The download will show up here.",
     step2_title: "Install mods",
     step2_desc: "One click in the launcher, or drop a .zip into the mods folder.",
     step3_title: "Enable Developer tools",
@@ -379,7 +377,6 @@ const I18N = {
     tag_godot: "Только Godot-версия",
     tag_windows: "Windows 10/11",
     coming_soon: "Программа ещё не вышла",
-    download_btn: "Скачать установщик",
     hero_mods: "Официальные моды",
     mods_title: "Официальные моды",
     mods_sub: "Для Godot-версии. Ставятся через программу TLDMDBY.",
@@ -398,11 +395,11 @@ const I18N = {
     shot_settings_alt: "Экран настроек TLDMDBY",
     shot_setup_alt: "Первая настройка TLDMDBY",
     install_title: "Установка",
-    install_sub: "Скачай установщик, запусти его — TLDMDBY сам поставит зашифрованную версию.",
-    soon_title: "Скачать TLDMDBY v1.1.3",
-    soon_desc: "TLDMDBY-Setup.exe для Windows 10/11 скачает зашифрованную сборку и установит её автоматически.",
-    step1_title: "Запусти установщик",
-    step1_desc: "TLDMDBY-Setup.exe проверит подписанный update.json, скачает зашифрованный релиз, расшифрует и установит его.",
+    install_sub: "Коротко: пока никак.",
+    soon_title: "Программа ещё не вышла",
+    soon_desc: "Скачивать пока нечего. Официальные моды для Godot-версии уже на вкладке «Моды».",
+    step1_title: "Дождаться релиза",
+    step1_desc: "TLDMDBY ещё не вышел. Ссылка на скачивание появится здесь.",
     step2_title: "Поставить моды",
     step2_desc: "В один клик в лаунчере или .zip вручную в папку модов.",
     step3_title: "Включить Developer tools",
