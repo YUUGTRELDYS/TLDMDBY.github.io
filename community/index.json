@@ -2,5 +2,7 @@
   "schema": 1,
   "updated": "2026-12-30",
   "source": "community",
-  "mods": []
+  "mods": [],
+  "signature": "9d9e0beae51918e4ab4d6077c1d4d8b3dd37f2be9720e5f03771187019640afcf27dff65e82084bdcc91fea572b49b7035ef350218971cd4519e87fd00c88103",
+  "sig_alg": "ed25519"
 }
