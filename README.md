@@ -2,7 +2,7 @@
 
 Official site and mod folder for **TLDMDBY** - a mod loader for the Godot version of The Long Drive.
 
-Site address: https://tldmdby.run.place
+Site address: https://tldmdby.pages.dev
 
 - `index.html` - bilingual (English default, RU toggle) tabbed site in TLDMDBY's dark/orange style.
 - `assets/` - icons, screenshots, fonts.
