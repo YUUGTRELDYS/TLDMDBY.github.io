@@ -186,7 +186,7 @@ button { font:inherit; color:inherit; background:none; border:none; cursor:point
       <a class="brand" href="#home" data-nav="home">
         <img src="assets/app.png" alt="">
         <span class="brand-name">TLDMDBY</span>
-        <span class="brand-ver">v1.1.2</span>
+        <span class="brand-ver">v1.1.3</span>
       </a>
       <nav class="nav" aria-label="Sections">
         <a href="#home" data-nav="home" class="active" data-i18n="nav_home">Home</a>
@@ -211,14 +211,14 @@ button { font:inherit; color:inherit; background:none; border:none; cursor:point
         <p class="hero-sub" data-i18n-html="hero_sub">Mod loader for the <b>Godot version</b> of The Long Drive.</p>
         <div class="hero-tags">
           <span class="tag godot"><i></i><span data-i18n="tag_godot">Godot version only</span></span>
-          <span class="tag"><i></i><span>v1.1.2</span></span>
+          <span class="tag"><i></i><span>v1.1.3</span></span>
           <span class="tag"><i></i><span data-i18n="tag_windows">Windows 10/11</span></span>
         </div>
         <div class="hero-cta">
           <span class="soon"><span class="dot"></span><span data-i18n="coming_soon">The program isn't out yet</span></span>
           <a class="btn btn-ghost" href="#mods" data-nav="mods" data-i18n="hero_mods">Official mods</a>
         </div>
-        <div class="home-foot">TLDMDBY v1.1.2 · Godot</div>
+        <div class="home-foot">TLDMDBY v1.1.3 · Godot</div>
       </div>
     </section>
 
@@ -231,22 +231,22 @@ button { font:inherit; color:inherit; background:none; border:none; cursor:point
       </div>
       <div class="mods-list">
         <article class="mod-card tilt" data-tilt="6">
-          <div class="mod-thumb-wrap"><img class="mod-thumb" src="assets/mods/OfficiallyM-AttachMe.png" alt="" loading="lazy"></div>
+          <div class="mod-thumb-wrap"><img class="mod-thumb" src="mods/icons/OfficiallyM-AttachMe.png" alt="" loading="lazy"></div>
           <div class="mod-body">
             <div class="mod-head"><h3 data-i18n="mod_0_name">Attach Me</h3><span class="mod-ver">v1.0.7</span></div>
             <div class="mod-meta">TLDMDBY</div>
-            <p class="mod-desc" data-i18n="mod_0_desc">Attach any carried item to a car or any surface: hold it, aim at the spot and press G, or pick_up at the rear-view mirror while seated. Pick an attached item back up to detach it, then attach it again.</p>
+            <p class="mod-desc" data-i18n="mod_0_desc">Lets you attach things to the car with the G key.</p>
             <div class="mod-actions">
               <span class="mod-only"><i></i><span data-i18n="mod_install_only">Install only through the TLDMDBY program</span></span>
             </div>
           </div>
         </article>
         <article class="mod-card tilt" data-tilt="6">
-          <div class="mod-thumb-wrap"><img class="mod-thumb" src="assets/mods/OfficiallyM-NoSleepCooldown.png" alt="" loading="lazy"></div>
+          <div class="mod-thumb-wrap"><img class="mod-thumb" src="mods/icons/OfficiallyM-NoSleepCooldown.png" alt="" loading="lazy"></div>
           <div class="mod-body">
             <div class="mod-head"><h3 data-i18n="mod_1_name">No Sleep Cooldown</h3><span class="mod-ver">v1.0.2</span></div>
             <div class="mod-meta">TLDMDBY</div>
-            <p class="mod-desc" data-i18n="mod_1_desc">Removes the sleep cooldown: you can go to sleep at any time while seated, without waiting to get tired. The Sleep prompt is always available and holding the sleep key starts sleeping right away.</p>
+            <p class="mod-desc" data-i18n="mod_1_desc">Removes the sleep cooldown.</p>
             <div class="mod-actions">
               <span class="mod-only"><i></i><span data-i18n="mod_install_only">Install only through the TLDMDBY program</span></span>
             </div>
@@ -317,7 +317,7 @@ button { font:inherit; color:inherit; background:none; border:none; cursor:point
 
   <footer class="foot">
     <div class="foot-in">
-      <span>TLDMDBY v1.1.2</span>
+      <span>TLDMDBY v1.1.3</span>
       <span data-i18n="foot_note">Not affiliated with The Long Drive developers.</span>
     </div>
   </footer>
@@ -343,9 +343,9 @@ const I18N = {
     mod_install_only: "Install only through the TLDMDBY",
     mods_empty: "No official mods yet.",
     mod_0_name: "Attach Me",
-    mod_0_desc: "Attach any carried item to a car or any surface: hold it, aim at the spot and press G, or pick_up at the rear-view mirror while seated. Pick an attached item back up to detach it, then attach it again.",
+    mod_0_desc: "Lets you attach things to the car with the G key.",
     mod_1_name: "No Sleep Cooldown",
-    mod_1_desc: "Removes the sleep cooldown: you can go to sleep at any time while seated, without waiting to get tired. The Sleep prompt is always available and holding the sleep key starts sleeping right away.",
+    mod_1_desc: "Removes the sleep cooldown.",
     shots_title: "Screenshots",
     shots_sub: "The launcher. Screenshots switch with the site language.",
     shot_home_label: "Home",
@@ -421,7 +421,11 @@ function detectLang() {
     const saved = localStorage.getItem(LANG_KEY);
     if (saved === 'ru' || saved === 'en') return saved;
   } catch (e) {}
-  return 'en';
+  let sys = '';
+  try {
+    sys = String((navigator.languages && navigator.languages[0]) || navigator.language || '');
+  } catch (e) {}
+  return sys.toLowerCase().split(/[-_]/)[0] === 'ru' ? 'ru' : 'en';
 }
 
 function T(key) {

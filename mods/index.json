@@ -15,7 +15,7 @@
         "ru": "Attach Me"
       },
       "description": {
-        "en": "Attach any carried item to a car or any surface: hold it, aim at the spot and press G, or pick_up at the rear-view mirror while seated. Pick an attached item back up to detach it, then attach it again.",
+        "en": "Lets you attach things to the car with the G key.",
         "ru": "Прикрепляет любой предмет в руках к машине или любой поверхности: держите его, наведитесь на место и нажмите G, либо pick_up по салонному зеркалу сидя в машине. Поднимите прикреплённый предмет, чтобы открепить его, и прикрепите снова."
       },
       "thumbnail": "icons/OfficiallyM-AttachMe.png",
@@ -34,7 +34,7 @@
         "ru": "Сон без ожидания"
       },
       "description": {
-        "en": "Removes the sleep cooldown: you can go to sleep at any time while seated, without waiting to get tired. The Sleep prompt is always available and holding the sleep key starts sleeping right away.",
+        "en": "Removes the sleep cooldown.",
         "ru": "Убирает перезарядку сна: уснуть можно в любой момент сидя в машине, без ожидания усталости. Подсказка сна доступна сразу, а удержание клавиши сна запускает сон без задержки."
       },
       "thumbnail": "icons/OfficiallyM-NoSleepCooldown.png",
