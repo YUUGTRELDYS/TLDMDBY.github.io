@@ -40,5 +40,7 @@
       "thumbnail": "icons/OfficiallyM-NoSleepCooldown.png",
       "namespace": "OfficiallyM"
     }
-  ]
+  ],
+  "signature": "1504e0f1a29f18156dc6f3b1221abeb3a9e0253bd2f74090c4fd46e4603a724a15eb7c13cbb78290bef1cb59a99342c414339bedb78dd87dacf2d930196c0201",
+  "sig_alg": "ed25519"
 }
